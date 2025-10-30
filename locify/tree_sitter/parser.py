@@ -52,24 +52,5 @@ class TreeSitterParser:
         captures = query.captures(parsed_tree.root_node)
 
         parsed_tags = []
-        for node, tag_str in captures:
-            if tag_str.startswith('name.definition.'):
-                tag_kind = TagKind.DEF
-            elif tag_str.startswith('name.reference.'):
-                tag_kind = TagKind.REF
-            else:
-                # Skip other tags
-                continue
-
-            result_tag = ParsedTag(
-                rel_path=rel_path,
-                abs_path=abs_path,
-                start_line=node.start_point[0],
-                node_name=node.text.decode(
-                    'utf-8'
-                ),  # node_name is defined in the query file
-                tag_kind=tag_kind,
-            )
-            parsed_tags.append(result_tag)
 
         return parsed_tags
